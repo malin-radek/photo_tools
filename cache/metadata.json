@@ -1,0 +1,1253 @@
+{
+  "dcc74db3-c617-46ca-8523-5ce3eeaf6c3d": {
+    "created_at": 1776016994.6767478,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9818145,
+    "elapsed_seconds": 15.23
+  },
+  "9aaceb2c-0240-4cd3-8a89-7711b25899fd": {
+    "created_at": 1776016999.3978918,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 913663,
+    "elapsed_seconds": 2.23
+  },
+  "c9dbcd07-790e-4b39-a3fe-df921963ad82": {
+    "created_at": 1776017011.1500201,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 913663,
+    "elapsed_seconds": 2.12
+  },
+  "ba509d91-9cc2-4e1e-aab5-b5451a76c9ef": {
+    "created_at": 1776017065.459511,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9818145,
+    "elapsed_seconds": 14.36
+  },
+  "ed0db01b-6636-4cf9-892f-4011279c3025": {
+    "created_at": 1776017084.121351,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7414878,
+    "elapsed_seconds": 4.54
+  },
+  "56c0b4af-2a7a-4c04-a9be-75be35ea2d3a": {
+    "created_at": 1776017126.326613,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "9N4A2073 1_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 453401,
+    "elapsed_seconds": 1.32
+  },
+  "40d1f219-6c63-4628-b26f-ac080e981222": {
+    "created_at": 1776017157.8501458,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3556,
+    "elapsed_seconds": 0.28
+  },
+  "a1700e57-6bcf-4a12-a85c-e6ccaa707dfa": {
+    "created_at": 1776017190.9629347,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3556,
+    "elapsed_seconds": 0.28
+  },
+  "94765bd9-8b72-4fe5-9c6e-3ebff6f46ef7": {
+    "created_at": 1776017212.4807248,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3556,
+    "elapsed_seconds": 0.28
+  },
+  "ed131c74-2c8f-470d-a1a2-5e4de64a89c0": {
+    "created_at": 1776017272.5867925,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3556,
+    "elapsed_seconds": 0.28
+  },
+  "4cecc657-1a9d-484f-9d1a-28122c3e777d": {
+    "created_at": 1776017477.5215688,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9818145,
+    "elapsed_seconds": 15.76
+  },
+  "03796c77-f5c4-4222-92bc-2a9dfe2a4874": {
+    "created_at": 1776017478.7091913,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 913663,
+    "elapsed_seconds": 2.44
+  },
+  "caebb7b8-e29f-4558-96a8-c10d85568c44": {
+    "created_at": 1776017492.8578856,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7414878,
+    "elapsed_seconds": 4.33
+  },
+  "1351fd50-fd63-4a05-b46f-149be9962430": {
+    "created_at": 1776017591.8378317,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 2103708,
+    "elapsed_seconds": 4.77
+  },
+  "6e27bf71-4875-4c5f-9212-607d926f4883": {
+    "created_at": 1776017610.597403,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 2125091,
+    "elapsed_seconds": 5.91
+  },
+  "f15ee276-5bab-465b-b881-c7137cff5db2": {
+    "created_at": 1776017636.7589595,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4235142,
+    "elapsed_seconds": 11.19
+  },
+  "875ce0b9-ec23-4fd2-9c83-89f7dcf47f93": {
+    "created_at": 1776017694.5628657,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4248582,
+    "elapsed_seconds": 12.12
+  },
+  "104790d3-9d23-4884-84a0-6f20214c9767": {
+    "created_at": 1776017734.7041852,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4247374,
+    "elapsed_seconds": 28.36
+  },
+  "5b1683f9-868e-406f-b40f-4637b88f642d": {
+    "created_at": 1776017750.5007646,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "test_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 34737,
+    "elapsed_seconds": 0.36
+  },
+  "a8e5701c-316b-4aed-9a09-29ffaac57b9f": {
+    "created_at": 1776017840.4040506,
+    "client_ip": "127.0.0.1",
+    "plugin": "parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 3627172,
+    "elapsed_seconds": 4.23
+  },
+  "f0a86f8e-6c63-445c-91d8-63ff3938a867": {
+    "created_at": 1776017859.0182178,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7414878,
+    "elapsed_seconds": 4.45
+  },
+  "d59e0e98-6210-4759-92f1-cab7db544784": {
+    "created_at": 1776017878.3918164,
+    "client_ip": "127.0.0.1",
+    "plugin": "neon_glow",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1022003,
+    "elapsed_seconds": 3.87
+  },
+  "9204aa6e-db04-4dc7-bb51-5bbded2a86b3": {
+    "created_at": 1776017893.4588735,
+    "client_ip": "127.0.0.1",
+    "plugin": "neon_glow",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4089685,
+    "elapsed_seconds": 5.5
+  },
+  "8c539482-46be-4086-9395-0c75ea608ade": {
+    "created_at": 1776017903.752764,
+    "client_ip": "127.0.0.1",
+    "plugin": "duotone_poster",
+    "filename": "9N4A2073 1_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 275489,
+    "elapsed_seconds": 1.38
+  },
+  "bedda94f-3951-4efb-9fa3-05066ef80eeb": {
+    "created_at": 1776017918.9294856,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7414878,
+    "elapsed_seconds": 4.44
+  },
+  "d55b3459-cc5b-418f-ad86-ffe14a0ef08a": {
+    "created_at": 1776017930.5479438,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 2103708,
+    "elapsed_seconds": 3.9
+  },
+  "ce2a3a35-0f08-40fb-a2a1-e4c0318ca452": {
+    "created_at": 1776017955.0102837,
+    "client_ip": "127.0.0.1",
+    "plugin": "holographic",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1325154,
+    "elapsed_seconds": 14.97
+  },
+  "1c2190a4-5ec2-4a80-b658-c44cd8503e5a": {
+    "created_at": 1776017999.3567593,
+    "client_ip": "127.0.0.1",
+    "plugin": "holographic",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1330365,
+    "elapsed_seconds": 32.05
+  },
+  "bbe5d742-b604-473f-a28f-8d89fb09be47": {
+    "created_at": 1776018029.0078259,
+    "client_ip": "127.0.0.1",
+    "plugin": "holographic",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1383651,
+    "elapsed_seconds": 25.42
+  },
+  "ff19d399-4540-4736-bfcf-0edfe13d483a": {
+    "created_at": 1776018166.358458,
+    "client_ip": "127.0.0.1",
+    "plugin": "holographic",
+    "filename": "9N4A2007_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1258815,
+    "elapsed_seconds": 25.08
+  },
+  "bbd7a0b5-5f9a-4e82-b8af-4180ee69f3b2": {
+    "created_at": 1776018181.54657,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2007_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6322216,
+    "elapsed_seconds": 5.71
+  },
+  "13959d5f-3080-40bf-8350-5eea6d40b662": {
+    "created_at": 1776018182.9816692,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2073 1_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7414878,
+    "elapsed_seconds": 5.49
+  },
+  "e8e9fe90-541f-4e39-b33d-f4cc191fe010": {
+    "created_at": 1776018198.6559181,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "9N4A2007_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9533982,
+    "elapsed_seconds": 7.73
+  },
+  "4504e7de-7214-4ad7-9950-62282bab1900": {
+    "created_at": 1776021361.1384218,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 11192960,
+    "elapsed_seconds": 6.9
+  },
+  "f6fe968f-47e4-4cb5-8be7-0f55a5001aa2": {
+    "created_at": 1776021398.1368768,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 17242760,
+    "elapsed_seconds": 8.74
+  },
+  "87fa7285-4af5-460a-b755-25fae68eb0db": {
+    "created_at": 1776021462.7182739,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8701069,
+    "elapsed_seconds": 26.83
+  },
+  "0b5614df-2881-47c7-a8c1-4a446bdc6837": {
+    "created_at": 1776021485.4689724,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8701069,
+    "elapsed_seconds": 7.91
+  },
+  "5fba6eb2-2a62-4d4a-9761-f009067722a8": {
+    "created_at": 1776021520.8871927,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8700856,
+    "elapsed_seconds": 7.63
+  },
+  "920bfa75-644b-4b79-8adc-e2d8b5bcb871": {
+    "created_at": 1776021563.1128755,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8644127,
+    "elapsed_seconds": 25.03
+  },
+  "952922ad-cef1-4300-868b-af04d936f53b": {
+    "created_at": 1776021660.5271952,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9190281,
+    "elapsed_seconds": 11.31
+  },
+  "6c6f9c59-2216-4396-ba30-6ac3989f3a98": {
+    "created_at": 1776021709.2612453,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 14213928,
+    "elapsed_seconds": 11.87
+  },
+  "c92422a4-fdde-4862-adc6-76e25ef8d1f4": {
+    "created_at": 1776021733.8397415,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 13670923,
+    "elapsed_seconds": 11.42
+  },
+  "a6245bf5-02f5-4efe-936c-449be41a4703": {
+    "created_at": 1776022126.4403794,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57598_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10781043,
+    "elapsed_seconds": 12.9
+  },
+  "44bced7d-1311-4640-b805-295326610f2d": {
+    "created_at": 1776022416.5680008,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57311 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4261937,
+    "elapsed_seconds": 5.38
+  },
+  "b3f7549f-8a8a-48bb-b924-8fd86e0914c7": {
+    "created_at": 1776022444.0681045,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57311 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4892484,
+    "elapsed_seconds": 7.23
+  },
+  "2cf91733-4ccc-4536-a35c-d687c9117536": {
+    "created_at": 1776022523.990998,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57154 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7425483,
+    "elapsed_seconds": 5.59
+  },
+  "e887c49c-d1cf-4281-8856-4be42c7040c5": {
+    "created_at": 1776022614.3477259,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57395_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 3865002,
+    "elapsed_seconds": 7.25
+  },
+  "4719bb28-7949-4bf4-ad2d-0928cb65bcb4": {
+    "created_at": 1776022688.2792964,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9526618,
+    "elapsed_seconds": 11.08
+  },
+  "fd73a09b-c06f-4dd5-a326-02310277b383": {
+    "created_at": 1776022714.2908556,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9603576,
+    "elapsed_seconds": 7.82
+  },
+  "f417bb9a-2359-4b13-a8d9-b1836e998ddb": {
+    "created_at": 1776022741.2982056,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57319_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 9566954,
+    "elapsed_seconds": 7.87
+  },
+  "a2daf7ce-9552-42e2-9b08-b2631e8cda2d": {
+    "created_at": 1776022999.3973968,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8313060,
+    "elapsed_seconds": 10.05
+  },
+  "fc4a933c-0aaa-48dd-b320-e2fdb92b8971": {
+    "created_at": 1776023063.3333294,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8317335,
+    "elapsed_seconds": 8.12
+  },
+  "c72046ba-e980-4ccc-837a-3d5eae354695": {
+    "created_at": 1776023085.7874331,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8339181,
+    "elapsed_seconds": 6.59
+  },
+  "4b5dcc1f-cfe7-4801-b0eb-68f219b739b6": {
+    "created_at": 1776023147.1285253,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8287587,
+    "elapsed_seconds": 7.51
+  },
+  "dbb2f4eb-8895-4bd2-8d23-d58057aeede6": {
+    "created_at": 1776023205.336377,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6931063,
+    "elapsed_seconds": 7.48
+  },
+  "8b3bae9f-16b2-4211-ac9c-04fb4d30e31a": {
+    "created_at": 1776023253.7969592,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6885562,
+    "elapsed_seconds": 7.32
+  },
+  "4dd8f8c9-3f47-4625-82b1-c93818e14f85": {
+    "created_at": 1776023275.4267073,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57010 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6918430,
+    "elapsed_seconds": 6.41
+  },
+  "fe7710d7-92a3-49b7-aba1-684e6ab6d11f": {
+    "created_at": 1776023393.7949944,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10238126,
+    "elapsed_seconds": 9.92
+  },
+  "f64e9a2a-14c3-46ac-a590-e1d7cb489797": {
+    "created_at": 1776023521.1319883,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10300812,
+    "elapsed_seconds": 10.2
+  },
+  "7b4be508-60a1-4a60-b09c-6b8bacb0d46d": {
+    "created_at": 1776023603.7548828,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10289495,
+    "elapsed_seconds": 11.46
+  },
+  "6e0c1040-d78f-4c96-a86f-deb1e5bb1a3d": {
+    "created_at": 1776023610.2034564,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10289495,
+    "elapsed_seconds": 7.77
+  },
+  "23e6f9b8-1118-47dc-8b45-ebf21244fe97": {
+    "created_at": 1776023720.8120573,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 10584595,
+    "elapsed_seconds": 11.74
+  },
+  "f5cd340e-c6fc-415d-8669-10808baa2228": {
+    "created_at": 1776023768.7543683,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 11283509,
+    "elapsed_seconds": 8.06
+  },
+  "6ae1c889-ce94-4be5-8293-62acc13976ee": {
+    "created_at": 1776023889.5188897,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 11573779,
+    "elapsed_seconds": 11.05
+  },
+  "07b19ea2-ac72-4402-9c11-f53cd80c1666": {
+    "created_at": 1776023938.1502533,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 11517725,
+    "elapsed_seconds": 8.47
+  },
+  "31549f36-6a6b-4f0d-9b6d-1d88fe2ca62b": {
+    "created_at": 1776023955.921585,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8907042,
+    "elapsed_seconds": 7.39
+  },
+  "c55b39bf-ccac-42d1-9732-38b59f841b1d": {
+    "created_at": 1776023973.7753787,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 8920406,
+    "elapsed_seconds": 7.48
+  },
+  "44e4d660-2eba-41e1-8654-069898c392c3": {
+    "created_at": 1776023998.8271923,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 15086479,
+    "elapsed_seconds": 10.68
+  },
+  "6826c412-318c-44a9-bbb7-0256e693bb3c": {
+    "created_at": 1776024087.6112835,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57491_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6085218,
+    "elapsed_seconds": 10.87
+  },
+  "5adf2e79-6928-4a79-96cb-4bf6549febd9": {
+    "created_at": 1776024124.3914595,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57491_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6119096,
+    "elapsed_seconds": 7.45
+  },
+  "5e7897a7-703e-4671-810f-58ecdd2e48c0": {
+    "created_at": 1776024143.78967,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57491_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4698827,
+    "elapsed_seconds": 7.45
+  },
+  "9cfc8395-c458-4682-9209-3b96ce33c6d8": {
+    "created_at": 1776024167.1385968,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57491_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4747472,
+    "elapsed_seconds": 7.37
+  },
+  "5aa7483a-1f7b-4ac1-9ed4-9eeee1ceb0e4": {
+    "created_at": 1776024238.857183,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57491_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4688960,
+    "elapsed_seconds": 8.62
+  },
+  "1d38892f-fd15-49dd-b3b7-f143912ce56a": {
+    "created_at": 1776024268.6545806,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC57491_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 214893,
+    "elapsed_seconds": 1.81
+  },
+  "d4ee8384-abd2-48e4-87b8-ea3bac7e6ad3": {
+    "created_at": 1776024312.0118182,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7134322,
+    "elapsed_seconds": 11.0
+  },
+  "f9247398-53e1-4053-a786-cb8694fb68e5": {
+    "created_at": 1776024376.0945807,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6820260,
+    "elapsed_seconds": 8.85
+  },
+  "eb8220ed-3f54-4208-af12-d1b98a05c341": {
+    "created_at": 1776024510.1377394,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7329843,
+    "elapsed_seconds": 11.05
+  },
+  "9f25f5df-09d8-41e9-bac2-47fc4873bf16": {
+    "created_at": 1776024541.3246002,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6716585,
+    "elapsed_seconds": 6.83
+  },
+  "e9e3ec72-0354-4950-9a16-4db7a968d041": {
+    "created_at": 1776024663.5443456,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56995 (Custom)_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7329843,
+    "elapsed_seconds": 10.23
+  },
+  "9c7152cf-fa09-41bc-8c3c-c25e0fcfc1df": {
+    "created_at": 1776024848.9937892,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1928832,
+    "elapsed_seconds": 11.15
+  },
+  "786056fe-2d24-40fa-9e40-6a2d8917fba6": {
+    "created_at": 1776024935.2960393,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7781760,
+    "elapsed_seconds": 11.02
+  },
+  "8eb847c6-5603-486c-a306-b211682de12a": {
+    "created_at": 1776025088.4715214,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7830366,
+    "elapsed_seconds": 11.11
+  },
+  "a3d4dabd-e650-410f-9041-e1d10a142020": {
+    "created_at": 1776025121.455292,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7830366,
+    "elapsed_seconds": 7.69
+  },
+  "5c5c9fbf-b71d-4486-a08c-5d43b7be1d61": {
+    "created_at": 1776025141.4776635,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7830366,
+    "elapsed_seconds": 7.66
+  },
+  "3950355b-c435-4d0e-ab4a-3285fb957aee": {
+    "created_at": 1776025225.191668,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7781760,
+    "elapsed_seconds": 11.46
+  },
+  "f309d90d-6337-45be-99d6-a6b1ce0b4b6e": {
+    "created_at": 1776025241.8077714,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7636058,
+    "elapsed_seconds": 7.97
+  },
+  "eb6dc80e-dd15-4b78-9833-73e82fde09ac": {
+    "created_at": 1776025410.1439564,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7811240,
+    "elapsed_seconds": 10.69
+  },
+  "d72bdf36-8a8b-4704-b8b4-ff0f22bf3097": {
+    "created_at": 1776025459.4845893,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7866696,
+    "elapsed_seconds": 8.83
+  },
+  "6e2930e2-cba5-4569-b301-169e0342a59a": {
+    "created_at": 1776025530.3524659,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7811240,
+    "elapsed_seconds": 8.76
+  },
+  "8b2cdbfb-28a0-4514-b238-74576ffaa39a": {
+    "created_at": 1776025554.620586,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7636683,
+    "elapsed_seconds": 7.6
+  },
+  "a6abc8eb-d33f-4efd-8b35-5167513b6ca8": {
+    "created_at": 1776025570.3918903,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC56990_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6949632,
+    "elapsed_seconds": 7.62
+  },
+  "f4487b5d-f9ae-456e-a83d-97032d20e293": {
+    "created_at": 1776025598.7346838,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57987_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6437398,
+    "elapsed_seconds": 8.45
+  },
+  "934378c0-f027-4c60-9cd9-e871155e0165": {
+    "created_at": 1776025625.7555115,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57987_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 5374824,
+    "elapsed_seconds": 8.47
+  },
+  "db692b24-ec55-45c1-958d-7ac1f4a069bb": {
+    "created_at": 1776025754.3758159,
+    "client_ip": "127.0.0.1",
+    "plugin": "auto_parallax_3d",
+    "filename": "_MC57306_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6335573,
+    "elapsed_seconds": 8.89
+  },
+  "4a27fe6d-7893-4f3d-867f-45e868cf11cb": {
+    "created_at": 1776025917.3260298,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 317450,
+    "elapsed_seconds": 18.16
+  },
+  "b176f2c5-ee97-4d01-844f-d7b6d34b134c": {
+    "created_at": 1776026515.6234188,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 345855,
+    "elapsed_seconds": 1.8
+  },
+  "82fe9e93-8689-4fb6-aa52-bc262b779597": {
+    "created_at": 1776026530.0457828,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 359532,
+    "elapsed_seconds": 1.23
+  },
+  "cc50ffca-dbef-4a60-85f9-9a7adc35d34c": {
+    "created_at": 1776026572.233559,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 343785,
+    "elapsed_seconds": 17.86
+  },
+  "7b166993-5b5e-418c-bcfe-a987c4ca39d0": {
+    "created_at": 1776026600.2181046,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 312531,
+    "elapsed_seconds": 10.76
+  },
+  "5189702e-1b78-4b5e-9d67-d793362bc5e0": {
+    "created_at": 1776026713.6718946,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 327580,
+    "elapsed_seconds": 1.75
+  },
+  "e1901f9c-30d4-4cb3-941a-105507e417e5": {
+    "created_at": 1776026740.7318456,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 345855,
+    "elapsed_seconds": 1.76
+  },
+  "0e6c0cd7-f226-4274-9647-95a00e7a6351": {
+    "created_at": 1776026755.865673,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 328635,
+    "elapsed_seconds": 1.2
+  },
+  "953ccdfc-fd7b-457e-a422-f28e09b43875": {
+    "created_at": 1776026769.664143,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 328635,
+    "elapsed_seconds": 1.19
+  },
+  "a39e64e5-cc2c-4dc4-9e96-764a2379b761": {
+    "created_at": 1776026805.1487985,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 330767,
+    "elapsed_seconds": 1.27
+  },
+  "c0d7b52f-5fd6-4f1c-971c-f508b109ac70": {
+    "created_at": 1776026827.7923963,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 330767,
+    "elapsed_seconds": 1.25
+  },
+  "c4cfb9bf-456b-4b2c-853a-182e9e934ac2": {
+    "created_at": 1776026862.7209778,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_pulsing",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 1545486,
+    "elapsed_seconds": 2.98
+  },
+  "231d730e-e2f1-42a9-b8cc-2127e68ca232": {
+    "created_at": 1776026874.0055223,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 328635,
+    "elapsed_seconds": 1.18
+  },
+  "d89a452e-37cd-4e85-9de1-f2e396bb9962": {
+    "created_at": 1776026881.2441463,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331370,
+    "elapsed_seconds": 1.21
+  },
+  "c1ab9cca-6296-47a3-979d-2172824d14e1": {
+    "created_at": 1776026968.9712403,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331454,
+    "elapsed_seconds": 1.77
+  },
+  "58e9a693-89d3-436f-952f-e509ec2c6e7c": {
+    "created_at": 1776027038.0447025,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331355,
+    "elapsed_seconds": 1.78
+  },
+  "a371c6d0-5e02-417e-a71e-b63c016bbbd8": {
+    "created_at": 1776027042.890472,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331355,
+    "elapsed_seconds": 1.26
+  },
+  "36f9448e-70c5-4bbd-8a1b-6cdad9c6a757": {
+    "created_at": 1776027054.1021104,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331355,
+    "elapsed_seconds": 1.22
+  },
+  "01b0141e-c1a7-4f73-a04a-42a18713affb": {
+    "created_at": 1776027067.9704053,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 331355,
+    "elapsed_seconds": 1.22
+  },
+  "c1f489d9-6e2d-4ada-8731-215939370905": {
+    "created_at": 1776027162.5595598,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 329594,
+    "elapsed_seconds": 1.85
+  },
+  "30c88a7f-c354-4407-9708-b67c564a16d7": {
+    "created_at": 1776027201.3562734,
+    "client_ip": "127.0.0.1",
+    "plugin": "agif_rotation",
+    "filename": "_MC56995_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 11225522,
+    "elapsed_seconds": 6.88
+  },
+  "762ef816-b80d-409a-b1f2-546f60aa905e": {
+    "created_at": 1776027222.3915074,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 345855,
+    "elapsed_seconds": 1.25
+  },
+  "6b5f31d2-2902-4349-aa31-5ef744d74e30": {
+    "created_at": 1776027235.1498387,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 328114,
+    "elapsed_seconds": 1.22
+  },
+  "586e636c-759d-4cc9-9586-ea08e2c3f4ec": {
+    "created_at": 1776027245.7272968,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 328114,
+    "elapsed_seconds": 1.23
+  },
+  "de309dfd-dfb4-4dc9-9287-02ff18dac8aa": {
+    "created_at": 1776027249.8980033,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 330778,
+    "elapsed_seconds": 1.21
+  },
+  "6569e16d-c21f-4cd7-b88d-30869321cbd8": {
+    "created_at": 1776027587.7963784,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_simple_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 145,
+    "elapsed_seconds": 0.76
+  },
+  "e4380c7b-729f-48d0-bd6f-1c919948281e": {
+    "created_at": 1776028209.1604972,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3645,
+    "elapsed_seconds": 0.82
+  },
+  "99471070-058b-4bc0-b8b1-fee723b76b3b": {
+    "created_at": 1776028212.9438338,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC57331_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 561483,
+    "elapsed_seconds": 1.32
+  },
+  "addf7130-0fc0-486e-880a-3fa7768c6f33": {
+    "created_at": 1776028226.1044893,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56990_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 495445,
+    "elapsed_seconds": 1.42
+  },
+  "9113c184-fb40-4e4a-a918-24de17b180ed": {
+    "created_at": 1776028237.1684961,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56990_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 478625,
+    "elapsed_seconds": 1.26
+  },
+  "604e77d0-28b3-4775-a170-1cf03c3e8683": {
+    "created_at": 1776028294.598015,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC57491 (Custom)_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 208124,
+    "elapsed_seconds": 0.35
+  },
+  "88f85e1c-b1d7-4d90-94f8-7da530da64ea": {
+    "created_at": 1776028305.0091395,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC57491 (Custom)_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 198188,
+    "elapsed_seconds": 0.35
+  },
+  "f4a159e7-4173-46cd-b95a-d1cc69bfc420": {
+    "created_at": 1776028314.4409878,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC57491 (Custom)_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 200329,
+    "elapsed_seconds": 0.37
+  },
+  "19b29f35-af14-4cb7-a6da-53a4244aacee": {
+    "created_at": 1776028447.6529944,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "test_result_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 877,
+    "elapsed_seconds": 0.77
+  },
+  "660ed0d7-7799-482d-92dd-d4b34095f05c": {
+    "created_at": 1776028715.441656,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 345855,
+    "elapsed_seconds": 1.78
+  },
+  "b5e87a5e-2856-4c4a-9f37-8aba885e61a7": {
+    "created_at": 1776028724.7667522,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 346139,
+    "elapsed_seconds": 1.2
+  },
+  "0e82f838-e173-436d-b535-6074d9019d4b": {
+    "created_at": 1776028733.1835568,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 344948,
+    "elapsed_seconds": 1.22
+  },
+  "5b793325-7951-4354-9413-cc1dc549690c": {
+    "created_at": 1776028783.0336437,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 356846,
+    "elapsed_seconds": 1.29
+  },
+  "6c522d0d-0aaa-4b32-a85a-5cbed9316bcc": {
+    "created_at": 1776028840.8689382,
+    "client_ip": "127.0.0.1",
+    "plugin": "remove_background",
+    "filename": "_MC56995_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 333836,
+    "elapsed_seconds": 18.32
+  },
+  "c19041b7-d983-41b1-9a7e-87a325dbc2b4": {
+    "created_at": 1776105086.573476,
+    "client_ip": "127.0.0.1",
+    "plugin": "upscale_ai",
+    "filename": "giUmbTd2Kw5BSWHHSFLgVjJqIGl_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 6058988,
+    "elapsed_seconds": 33.66
+  },
+  "c46e447d-4aa0-4a8c-9433-9cc3b25b45c6": {
+    "created_at": 1776105488.538471,
+    "client_ip": "127.0.0.1",
+    "plugin": "upscale_ai",
+    "filename": "giUmbTd2Kw5BSWHHSFLgVjJqIGl_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3471529,
+    "elapsed_seconds": 33.65
+  },
+  "74d9cb38-1a91-4708-b26f-21cdaf7ff73a": {
+    "created_at": 1776105577.4554472,
+    "client_ip": "127.0.0.1",
+    "plugin": "upscale_ai",
+    "filename": "giUmbTd2Kw5BSWHHSFLgVjJqIGl_out.png",
+    "mime_type": "image/png",
+    "size_bytes": 3471529,
+    "elapsed_seconds": 31.88
+  },
+  "11ce1671-5985-4fa2-83e0-d07d26a8c608": {
+    "created_at": 1776105806.4083962,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "giUmbTd2Kw5BSWHHSFLgVjJqIGl_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 4270388,
+    "elapsed_seconds": 24.2
+  },
+  "017a6c80-7e1c-48a9-aa31-673d50f2571f": {
+    "created_at": 1776105860.4669633,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "WhatsApp Image 2026-01-25 at 13.17.03_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 6108224,
+    "elapsed_seconds": 21.56
+  },
+  "1c8f68cb-7769-42f1-a592-65531e714d60": {
+    "created_at": 1776105922.2949865,
+    "client_ip": "127.0.0.1",
+    "plugin": "pow_effect",
+    "filename": "WhatsApp Image 2026-01-25 at 13.17.03_out.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 7674554,
+    "elapsed_seconds": 21.77
+  }
+}
