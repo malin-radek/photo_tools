@@ -14,3 +14,6 @@ torchvision>=0.15.0 --index-url https://download.pytorch.org/whl/cpu
 tqdm
 timm>=0.9.0
 spandrel
+simple-lama-inpainting 
+git+https://github.com/ChaoningZhang/MobileSAM.git
+segment_anything

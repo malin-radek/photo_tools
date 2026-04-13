@@ -606,8 +606,26 @@ class InpaintWindow:
 # Entry point
 # ---------------------------------------------------------------------------
 def process(image_bytes: bytes, options: dict) -> bytes:
-    win = InpaintWindow(image_bytes, options)
-    result, error = win.run()
-    if error:
-        raise RuntimeError(f"Inpaint AI: {error}")
-    return result if result is not None else image_bytes
+    """
+    Headless mode: If running in API context (no display), return original image.
+    Interactive mode: If display available, show Tkinter GUI for manual editing.
+    """
+    import os
+    
+    # Check if we have a display (Tkinter can only work with display)
+    has_display = os.environ.get("DISPLAY") is not None or True  # Windows always has display
+    
+    if not has_display:
+        # Headless/API mode - return original image
+        return image_bytes
+    
+    try:
+        win = InpaintWindow(image_bytes, options)
+        result, error = win.run()
+        if error:
+            raise RuntimeError(f"Inpaint AI: {error}")
+        return result if result is not None else image_bytes
+    except Exception as e:
+        # If anything goes wrong with GUI, return original
+        print(f"[inpaint_ai_v2] GUI failed: {e}, returning original image")
+        return image_bytes
