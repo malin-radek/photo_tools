@@ -544,6 +544,124 @@ def too_large(_):
 
 
 # ────────────────────────────────────────────────────────────────────────────────
+# Inpainting Web Editor
+# ────────────────────────────────────────────────────────────────────────────────
+try:
+    from inpaint_web_service import create_session, get_session, delete_session
+    INPAINT_WEB_AVAILABLE = True
+except ImportError as e:
+    INPAINT_WEB_AVAILABLE = False
+    print(f"[app] Inpaint web service not available: {e}")
+
+@app.route("/inpaint-editor", methods=["GET"])
+def inpaint_editor():
+    """Serwuje HTML UI dla web-based inpaint editora"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Inpaint web service not available"}), 503
+    
+    session_id = request.args.get("session_id")
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    return render_template("inpaint-editor.html")
+
+@app.route("/api/inpaint/upload", methods=["POST"])
+def inpaint_upload():
+    """Utwórz sesję inpaint z uploadowanego obrazu"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    if "image" not in request.files:
+        return jsonify({"error": "No image file"}), 400
+    
+    file = request.files["image"]
+    if not file.filename:
+        return jsonify({"error": "No file selected"}), 400
+    
+    try:
+        image_bytes = file.read()
+        session_id = create_session(image_bytes)
+        
+        return jsonify({
+            "session_id": session_id,
+            "editor_url": f"/inpaint-editor?session_id={session_id}"
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/api/inpaint/preview", methods=["GET"])
+def inpaint_preview():
+    """Pobierz podgląd z aktualnym maskami"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    session_id = request.args.get("session_id")
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    scale = float(request.args.get("scale", 1.0))
+    preview_bytes = session.get_preview(scale)
+    
+    return send_file(
+        io.BytesIO(preview_bytes),
+        mimetype="image/png",
+        as_attachment=False
+    )
+
+@app.route("/api/inpaint/run", methods=["POST"])
+def inpaint_run():
+    """Uruchom inpainting"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    data = request.get_json() or {}
+    session_id = data.get("session_id")
+    model_name = data.get("model", "lama")
+    dilation = int(data.get("dilation", 12))
+    
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    result = session.run_inpainting(model_name, dilation)
+    return jsonify(result)
+
+@app.route("/api/inpaint/download", methods=["GET"])
+def inpaint_download():
+    """Pobierz final result"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    session_id = request.args.get("session_id")
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    result_bytes = session.get_result_bytes()
+    delete_session(session_id)
+    
+    return send_file(
+        io.BytesIO(result_bytes),
+        mimetype="image/png",
+        as_attachment=True,
+        download_name=f"inpaint-{session_id}.png"
+    )
+
+# ────────────────────────────────────────────────────────────────────────────────
 # Startup diagnostics
 print("\n" + "="*80)
 print("[STARTUP] Background Remover API - Production Ready")
