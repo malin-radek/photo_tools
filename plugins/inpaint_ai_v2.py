@@ -476,8 +476,13 @@ class InpaintWindow:
         self._confirm_frame = frm
 
         def accept():
+            mode = self.mode_var.get()
             mask_np  = mask_bool.astype(np.float32)
             sam_pil  = Image.fromarray((mask_np*255).astype(np.uint8))
+            
+            # DEBUG
+            sam_arr = np.array(sam_pil)
+            print(f"[SAM] Mode: {mode}, SAM mask sum: {sam_arr.sum()}, Red before: {np.array(self._red_mask).sum()}, Green before: {np.array(self._green_mask).sum()}")
             
             # Zawsze ten sam wzór: SAM mask na red_mask (do usunięcia)
             # i odwrotnie na green_mask (do ochrony)
@@ -485,9 +490,12 @@ class InpaintWindow:
             red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
             grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
             
+            print(f"[SAM] Before swap - Red sum: {red_arr.sum()}, Green sum: {grn_arr.sum()}")
+            
             # Jeśli tryb to "green" (Zachowaj), ZAMIEŃ maski
-            if self.mode_var.get() == "green":
+            if mode == "green":
                 red_arr, grn_arr = grn_arr, red_arr
+                print(f"[SAM] SWAPPED - Red sum: {red_arr.sum()}, Green sum: {grn_arr.sum()}")
             
             self._red_mask   = Image.fromarray(red_arr)
             self._green_mask = Image.fromarray(grn_arr)
