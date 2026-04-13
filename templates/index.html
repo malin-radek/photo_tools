@@ -145,6 +145,16 @@
     </div>
   </div>
 
+  <!-- Inpainting editor button -->
+  <div style="border: 2px solid var(--orange); border-radius: 6px; padding: 14px; background: rgba(255,170,0,.05); display: flex; align-items: center; gap: 14px;">
+    <span style="font-size: 2rem;">🎨</span>
+    <div style="flex: 1;">
+      <div style="font-weight: 700; color: var(--white); margin-bottom: 4px;">Usuwanie obiektów AI</div>
+      <div style="font-size: .75rem; color: var(--muted); line-height: 1.4;">Zaznacz obiekty do usunięcia używając interaktywnego editora</div>
+    </div>
+    <button id="btn-inpaint-editor" style="background: var(--orange); color: #000; padding: 10px 16px; font-weight: 700; white-space: nowrap; flex-shrink: 0;">OTWÓRZ EDITOR</button>
+  </div>
+
   <!-- Drop zone -->
   <div id="drop-zone">
     <span class="dz-icon">📂</span>
@@ -601,6 +611,37 @@
     b64Store.clear();
     fillEl.style.width='0%';textEl.textContent='';
     setStatus('Gotowy — przeciągnij zdjęcia aby rozpocząć');
+  });
+
+  // Inpaint Editor
+  document.getElementById('btn-inpaint-editor').addEventListener('click', ()=>{
+    fileInput.click();
+    // After user selects image, handle it specially for inpaint
+    fileInput.onchange = async function() {
+      if (this.files.length === 0) return;
+      const file = this.files[0];
+      
+      try {
+        setStatus('⏳ Otwieranie edytora inpaintingu...');
+        const formData = new FormData();
+        formData.append('image', file);
+        
+        const res = await fetch('/api/inpaint/upload', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await res.json();
+        if (data.session_id) {
+          window.open(data.editor_url, 'InpaintEditor', 'width=1400,height=900');
+          setStatus('✅ Editor otwarty w nowym oknie');
+        } else {
+          setStatus('❌ Błąd: ' + (data.error || 'Nie udało się otworzyć editora'), 'error');
+        }
+      } catch (err) {
+        setStatus('❌ Błąd: ' + err.message, 'error');
+      }
+    };
   });
 
   loadPlugins();
