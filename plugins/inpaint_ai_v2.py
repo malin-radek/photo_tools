@@ -445,10 +445,18 @@ class InpaintWindow:
         threading.Thread(target=worker, daemon=True).start()
 
     def _show_sam_preview(self, mask_bool: np.ndarray):
-        # Nakładka tymczasowa
+        # Nakładka tymczasowa - kolor zależy od trybu
         ow, oh = self.orig_pil.size
         ov = np.zeros((oh, ow, 4), dtype=np.uint8)
-        ov[mask_bool] = [255, 80, 80, 170]
+        
+        # Wybierz kolor na podstawie trybu
+        if self.mode_var.get() == "red":
+            # Tryb Usuń - pokazuj CZERWONY
+            ov[mask_bool] = [255, 80, 80, 170]
+        else:
+            # Tryb Zachowaj - pokazuj ZIELONY
+            ov[mask_bool] = [80, 255, 80, 170]
+        
         preview = Image.alpha_composite(
             self.orig_pil.convert("RGBA"),
             Image.fromarray(ov, "RGBA")
@@ -471,15 +479,15 @@ class InpaintWindow:
             mask_np  = mask_bool.astype(np.float32)
             sam_pil  = Image.fromarray((mask_np*255).astype(np.uint8))
             
-            # Logika zależy od trybu: "red" (usuń) lub "green" (zachowaj)
-            if self.mode_var.get() == "red":
-                # Tryb Usuń: dodaj SAM mask do red_mask
-                red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
-                grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
-            else:
-                # Tryb Zachowaj: dodaj SAM mask do green_mask
-                red_arr  = np.clip(np.array(self._red_mask)  - np.array(sam_pil), 0, 255).astype(np.uint8)
-                grn_arr  = np.clip(np.array(self._green_mask)+ np.array(sam_pil), 0, 255).astype(np.uint8)
+            # Zawsze ten sam wzór: SAM mask na red_mask (do usunięcia)
+            # i odwrotnie na green_mask (do ochrony)
+            # Jeśli tryb to "green", odwrócimy maski
+            red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
+            grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
+            
+            # Jeśli tryb to "green" (Zachowaj), ZAMIEŃ maski
+            if self.mode_var.get() == "green":
+                red_arr, grn_arr = grn_arr, red_arr
             
             self._red_mask   = Image.fromarray(red_arr)
             self._green_mask = Image.fromarray(grn_arr)
