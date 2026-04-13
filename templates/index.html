@@ -128,19 +128,21 @@
   <!-- Plugin options (dynamiczne) -->
   <div id="plugin-options"></div>
 
-  <!-- Image scaling selector -->
-  <div class="section-label">📏 Rozmiar docelowy:</div>
-  <div class="ctrl-group" style="width:100%">
-    <select id="target-size">
-      <option value="original">Oryginalny (bez skalowania)</option>
-      <option value="256">256px (mobilne)</option>
-      <option value="512">512px (szybkie)</option>
-      <option value="768">768px (średnie)</option>
-      <option value="1024" selected>1024px (standard)</option>
-      <option value="1536">1536px (HD)</option>
-      <option value="2048">2048px (4K preview)</option>
-    </select>
-    <span style="font-size:.7rem;color:var(--muted)">Max wymiar — proporcje zachowane</span>
+  <!-- Image scaling selector (shown/hidden based on plugin) -->
+  <div id="scaling-section" style="display:flex;flex-direction:column;gap:8px">
+    <div class="section-label">📏 Rozmiar docelowy:</div>
+    <div class="ctrl-group" style="width:100%">
+      <select id="target-size">
+        <option value="original">Oryginalny (bez skalowania)</option>
+        <option value="256">256px (mobilne)</option>
+        <option value="512">512px (szybkie)</option>
+        <option value="768">768px (średnie)</option>
+        <option value="1024" selected>1024px (standard)</option>
+        <option value="1536">1536px (HD)</option>
+        <option value="2048">2048px (4K preview)</option>
+      </select>
+      <span style="font-size:.7rem;color:var(--muted)">Max wymiar — proporcje zachowane</span>
+    </div>
   </div>
 
   <!-- Drop zone -->
@@ -197,7 +199,8 @@
         popTitle=document.getElementById('pop-title'),
         popAction=document.getElementById('pop-action'),
         popupClose=document.getElementById('popup-close'),
-        targetSizeEl=document.getElementById('target-size');
+        targetSizeEl=document.getElementById('target-size'),
+        scalingSectionEl=document.getElementById('scaling-section');
 
   const ALLOWED=new Set(['image/jpeg','image/png','image/bmp','image/gif','image/tiff','image/webp']);
   const THANKS_INTERVAL=5;
@@ -252,7 +255,11 @@
   function selectPlugin(id){
     activePlugin=id;
     document.querySelectorAll('.plugin-card').forEach(c=>c.classList.toggle('active',c.dataset.id===id));
-    renderPluginOptions(plugins[id]);
+    const meta=plugins[id];
+    renderPluginOptions(meta);
+    // Pokaż/ukryj scaling section na podstawie disable_scaling
+    const disableScaling=meta.disable_scaling===true;
+    scalingSectionEl.style.display=disableScaling?'none':'flex';
   }
 
   function renderPluginOptions(meta){
@@ -412,7 +419,12 @@
     const fd=new FormData();
     fd.append('image',file);
     fd.append('plugin',activePlugin||'remove_background');
-    fd.append('target_size',targetSizeEl.value||'original');
+    // Nie wysyłaj target_size jeśli plugin ma disable_scaling
+    const activeMeta=plugins[activePlugin];
+    const disableScaling=activeMeta && activeMeta.disable_scaling===true;
+    if(!disableScaling){
+      fd.append('target_size',targetSizeEl.value||'original');
+    }
     const opts=getOptions();
     Object.entries(opts).forEach(([k,v])=>fd.append('opt_'+k,v));
     

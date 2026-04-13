@@ -371,8 +371,12 @@ def process():
         if key.startswith("opt_"):
             options[key[4:]] = val
     
-    # Docelowy rozmiar ZAWSZE 1024px
-    target_size = 1024
+    # Sprawdź czy plugin wyłącza skalowanie
+    plugin_meta = PLUGINS.get(plugin_id, {})
+    disable_scaling = plugin_meta.get("disable_scaling", False)
+    
+    # Docelowy rozmiar: None jeśli wyłączone skalowanie, inaczej 1024px
+    target_size = None if disable_scaling else 1024
     
     # Czytaj mode: preview (szybki) vs download (wysoka jakość)
     mode = request.form.get("mode", "download")  # default: download
@@ -384,12 +388,14 @@ def process():
         # Przeskaluj jeśli trzeba (limity rozdzielczości)
         image_bytes, scale_info = _rescale_image_if_needed(image_bytes)
         
-        print(f"[process] START mode={mode} plugin={plugin_id} size={scale_info} target_size={target_size}", flush=True)
+        print(f"[process] START mode={mode} plugin={plugin_id} size={scale_info} target_size={target_size} disable_scaling={disable_scaling}", flush=True)
         
-        # SKALUJ INPUT do docelowego rozmiaru PRZED pluginem
+        # SKALUJ INPUT do docelowego rozmiaru PRZED pluginem (chyba że disable_scaling)
         if target_size is not None:
             image_bytes = _scale_input_to_size(image_bytes, target_size)
             print(f"[process] Scaled input to {target_size}px max dimension", flush=True)
+        else:
+            print(f"[process] Scaling disabled by plugin", flush=True)
         
         result_bytes = plugin_mod.process(image_bytes, options)
         
