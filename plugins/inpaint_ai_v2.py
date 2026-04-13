@@ -480,17 +480,15 @@ class InpaintWindow:
             mask_np  = mask_bool.astype(np.float32)
             sam_pil  = Image.fromarray((mask_np*255).astype(np.uint8))
             
+            # WAŻNE: Konwertuj do int32 PRZED operacjami arytmetycznymi
+            # aby uniknąć overflow'u uint8 przy odejmowaniu!
+            red_arr  = np.clip(np.array(self._red_mask, dtype=np.int32)  + np.array(sam_pil, dtype=np.int32), 0, 255).astype(np.uint8)
+            grn_arr  = np.clip(np.array(self._green_mask, dtype=np.int32) - np.array(sam_pil, dtype=np.int32), 0, 255).astype(np.uint8)
+            
             # DEBUG
             sam_arr = np.array(sam_pil)
             print(f"[SAM] Mode: {mode}, SAM mask sum: {sam_arr.sum()}, Red before: {np.array(self._red_mask).sum()}, Green before: {np.array(self._green_mask).sum()}")
-            
-            # Zawsze ten sam wzór: SAM mask na red_mask (do usunięcia)
-            # i odwrotnie na green_mask (do ochrony)
-            # Jeśli tryb to "green", odwrócimy maski
-            red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
-            grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
-            
-            print(f"[SAM] Before swap - Red sum: {red_arr.sum()}, Green sum: {grn_arr.sum()}")
+            print(f"[SAM] After compute - Red sum: {red_arr.sum()}, Green sum: {grn_arr.sum()}")
             
             # Jeśli tryb to "green" (Zachowaj), ZAMIEŃ maski
             if mode == "green":
