@@ -154,6 +154,9 @@
     </div>
     <button id="btn-inpaint-editor" style="background: var(--orange); color: #000; padding: 10px 16px; font-weight: 700; white-space: nowrap; flex-shrink: 0;">OTWÓRZ EDITOR</button>
   </div>
+  
+  <!-- Separate file input ONLY for inpainting (hidden) -->
+  <input type="file" id="inpaint-file-input" style="display: none;" accept=".jpg,.jpeg,.png,.bmp,.gif,.tiff,.webp">
 
   <!-- Drop zone (hidden for plugins with dropzone: false) -->
   <div id="drop-zone">
@@ -624,62 +627,61 @@
     setStatus('Gotowy — przeciągnij zdjęcia aby rozpocząć');
   });
 
-  // Inpaint Editor button - standalone, nie zależy od activePlugin
+  // Inpaint Editor button - uses SEPARATE file input, not shared one
   if (btnInpaintEditor) {
     console.log('[init] Inpaint button found, attaching handler');
-    let inpaintFileSelected = false;
-    
-    btnInpaintEditor.addEventListener('click', () => {
-      console.log('[inpaint] Button clicked, opening file picker');
-      inpaintFileSelected = true;
-      fileInput.click();
-    });
-    
-    // Monitor fileInput changes
-    fileInput.addEventListener('change', async function() {
-      console.log('[inpaint] File input changed, inpaintFileSelected=', inpaintFileSelected);
-      // Only process if this was triggered by inpaint button
-      if (!inpaintFileSelected) {
-        console.log('[inpaint] File selected from normal upload, ignoring');
-        return;
-      }
+    const inpaintFileInput = document.getElementById('inpaint-file-input');
+    if (!inpaintFileInput) {
+      console.error('[init] inpaint-file-input NOT found!');
+    } else {
+      console.log('[init] inpaint-file-input found, attaching change listener');
       
-      inpaintFileSelected = false; // Reset flag
+      btnInpaintEditor.addEventListener('click', () => {
+        console.log('[inpaint] Button clicked, opening file picker');
+        inpaintFileInput.click();
+      });
       
-      if (this.files.length === 0) {
-        console.log('[inpaint] No files selected');
-        return;
-      }
-      
-      const file = this.files[0];
-      console.log('[inpaint] File selected:', file.name, file.size);
-      
-      try {
-        setStatus('⏳ Otwieranie edytora inpaintingu...');
-        const formData = new FormData();
-        formData.append('image', file);
+      inpaintFileInput.addEventListener('change', async function() {
+        console.log('[inpaint] inpaint-file-input changed, files.length=', this.files.length);
         
-        console.log('[inpaint] Uploading to /api/inpaint/upload');
-        const res = await fetch('/api/inpaint/upload', {
-          method: 'POST',
-          body: formData
-        });
-        
-        const data = await res.json();
-        console.log('[inpaint] Response:', data);
-        
-        if (data.session_id) {
-          console.log('[inpaint] Opening editor for session:', data.session_id);
-          window.open(data.editor_url, 'InpaintEditor', 'width=1400,height=900');
-          setStatus('✅ Editor otwarty w nowym oknie');
-        } else {
-          setStatus('❌ Błąd: ' + (data.error || 'Nie udało się otworzyć editora'), 'error');
+        if (this.files.length === 0) {
+          console.log('[inpaint] No files selected');
+          return;
         }
-      } catch (err) {
-        console.error('[inpaint] Error:', err);
-        setStatus('❌ Błąd: ' + err.message, 'error');
-      }
-    });
+        
+        const file = this.files[0];
+        console.log('[inpaint] File selected:', file.name, file.size);
+        
+        try {
+          setStatus('⏳ Otwieranie edytora inpaintingu...');
+          const formData = new FormData();
+          formData.append('image', file);
+          
+          console.log('[inpaint] Uploading to /api/inpaint/upload');
+          const res = await fetch('/api/inpaint/upload', {
+            method: 'POST',
+            body: formData
+          });
+          
+          const data = await res.json();
+          console.log('[inpaint] Response:', data);
+          
+          if (data.session_id) {
+            console.log('[inpaint] Opening editor for session:', data.session_id);
+            window.open(data.editor_url, 'InpaintEditor', 'width=1400,height=900');
+            setStatus('✅ Editor otwarty w nowym oknie');
+          } else {
+            setStatus('❌ Błąd: ' + (data.error || 'Nie udało się otworzyć editora'), 'error');
+          }
+        } catch (err) {
+          console.error('[inpaint] Error:', err);
+          setStatus('❌ Błąd: ' + err.message, 'error');
+        }
+        
+        // Reset for next use
+        inpaintFileInput.value = '';
+      });
+    }
   } else {
     console.error('[init] Inpaint button NOT found!');
   }

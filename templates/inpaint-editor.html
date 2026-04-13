@@ -246,11 +246,32 @@
                 </div>
                 
                 <div class="control-group">
+                    <label>Skalowanie obrazu</label>
+                    <input type="range" id="imageScale" min="20" max="150" value="100" 
+                           oninput="updateImageScale(this.value)">
+                    <div style="font-size: 12px; color: #888; margin-top: 4px;">
+                        Skala: <span id="imageScaleValue">100</span>%
+                    </div>
+                </div>
+                
+                <div class="control-group">
                     <label>Rozszerzenie maski</label>
                     <input type="range" id="dilation" min="0" max="40" value="12"
                            oninput="document.getElementById('dilationValue').textContent = this.value">
                     <div style="font-size: 12px; color: #888; margin-top: 4px;">
                         <span id="dilationValue">12</span>px
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="control-group">
+                    <label>AI Segmentacja (SAM)</label>
+                    <button onclick="toggleSAMMode()" style="background: #ffa500;">
+                        🤖 Kliknij na obiekt (SAM)
+                    </button>
+                    <div style="font-size: 11px; color: #888; margin-top: 6px;">
+                        Kliknij na obiekt aby użyć MobileSAM do automatycznego zaznaczenia
                     </div>
                 </div>
                 
@@ -297,6 +318,7 @@
         let zoom = 1.0;
         let originalImage = null;
         let isProcessing = false;
+        let samMode = false;  // Toggle for SAM click detection
         
         // Załaduj obrazek
         async function loadImage() {
@@ -337,10 +359,18 @@
         
         canvas.addEventListener('mousedown', (e) => {
             if (isProcessing) return;
-            isDrawing = true;
             const rect = canvas.getBoundingClientRect();
             const x = (e.clientX - rect.left) / zoom;
             const y = (e.clientY - rect.top) / zoom;
+            
+            // SAM mode: single click to predict
+            if (samMode) {
+                predictSAM(x, y);
+                return;
+            }
+            
+            // Normal drawing mode
+            isDrawing = true;
             drawStroke(x, y);
         });
         
@@ -375,6 +405,16 @@
             document.getElementById('brushSizeValue').textContent = brushSize;
         }
         
+        function updateImageScale(val) {
+            const scale = parseInt(val) / 100;
+            document.getElementById('imageScaleValue').textContent = val;
+            const newWidth = Math.floor(originalImage.width * scale);
+            const newHeight = Math.floor(originalImage.height * scale);
+            canvas.width = newWidth;
+            canvas.height = newHeight;
+            drawCanvas();
+        }
+        
         function zoomIn() {
             zoom = Math.min(zoom + 0.2, 3);
             drawCanvas();
@@ -393,6 +433,64 @@
             if (confirm('Na pewno wyczyścić maski?')) {
                 drawCanvas();
                 updateStatus('Maski wyczyszczone');
+            }
+        }
+        
+        function toggleSAMMode() {
+            samMode = !samMode;
+            if (samMode) {
+                updateStatus('🤖 Tryb SAM aktywny - kliknij na obiekt', 'success');
+                canvas.style.cursor = 'crosshair';
+            } else {
+                updateStatus('Tryb SAM wyłączony', '');
+                canvas.style.cursor = 'crosshair';
+            }
+        }
+        
+        async function predictSAM(x, y) {
+            if (!samMode || isProcessing) return;
+            isProcessing = true;
+            updateStatus('⏳ Analizuję obiekt z SAM...', '');
+            
+            try {
+                const res = await fetch('/api/inpaint/sam-predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        points: [[x, y]],  // Single click point
+                        mode: currentMode
+                    })
+                });
+                
+                const result = await res.json();
+                if (result.error) {
+                    updateStatus('❌ SAM error: ' + result.error, 'error');
+                } else {
+                    updateStatus('✅ Maska z SAM dodana!', 'success');
+                    // Refresh preview
+                    await refreshPreview();
+                    samMode = false;  // Auto-disable SAM mode after prediction
+                }
+            } catch (e) {
+                updateStatus('Błąd SAM: ' + e.message, 'error');
+            } finally {
+                isProcessing = false;
+            }
+        }
+        
+        async function refreshPreview() {
+            try {
+                const res = await fetch(`/api/inpaint/preview?session_id=${sessionId}`);
+                const blob = await res.blob();
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    drawCanvas();
+                };
+                img.src = URL.createObjectURL(blob);
+            } catch (e) {
+                console.error('Preview refresh failed:', e);
             }
         }
         

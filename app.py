@@ -637,6 +637,67 @@ def inpaint_run():
     result = session.run_inpainting(model_name, dilation)
     return jsonify(result)
 
+@app.route("/api/inpaint/sam-predict", methods=["POST"])
+def inpaint_sam_predict():
+    """SAM prediction - druk maski dla zaznaczonego obiektu"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    data = request.get_json() or {}
+    session_id = data.get("session_id")
+    points = data.get("points", [])  # [[x, y, 1/0], ...]
+    mode = data.get("mode", "red")  # red or green
+    
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    try:
+        result = session.predict_sam(points, mode)
+        # result zawiera: {"mask_base64": "...", "preview_url": "/api/inpaint/preview?..."}
+        return jsonify(result)
+    except Exception as e:
+        print(f"[inpaint_sam] Error: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/api/inpaint/set-masks", methods=["POST"])
+def inpaint_set_masks():
+    """Ustaw red/green maski z canvas"""
+    if not INPAINT_WEB_AVAILABLE:
+        return jsonify({"error": "Service not available"}), 503
+    
+    data = request.get_json() or {}
+    session_id = data.get("session_id")
+    red_mask_b64 = data.get("red_mask", "")
+    green_mask_b64 = data.get("green_mask", "")
+    
+    if not session_id:
+        return jsonify({"error": "Missing session_id"}), 400
+    
+    session = get_session(session_id)
+    if not session:
+        return jsonify({"error": "Session not found"}), 404
+    
+    try:
+        import base64
+        if red_mask_b64:
+            mask_bytes = base64.b64decode(red_mask_b64)
+            red_img = Image.open(io.BytesIO(mask_bytes)).convert("L")
+            session.red_mask = red_img
+        
+        if green_mask_b64:
+            mask_bytes = base64.b64decode(green_mask_b64)
+            green_img = Image.open(io.BytesIO(mask_bytes)).convert("L")
+            session.green_mask = green_img
+        
+        return jsonify({"status": "ok"})
+    except Exception as e:
+        print(f"[inpaint_set_masks] Error: {e}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route("/api/inpaint/download", methods=["GET"])
 def inpaint_download():
     """Pobierz final result"""

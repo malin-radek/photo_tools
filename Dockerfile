@@ -3,7 +3,8 @@ FROM python:3.11-slim
 LABEL maintainer="BackgroundRemover API"
 LABEL description="Background removal REST API (CPU-only) using rembg + Flask"
 
-# System deps dla Pillow, rembg, OpenCV, scipy, FFmpeg (MP4 conversion)
+
+# System deps dla Pillow, rembg, OpenCV, scipy, FFmpeg (MP4 conversion) oraz GIT
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0 \
@@ -11,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libsm6 \
     libxext6 \
     ffmpeg \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
