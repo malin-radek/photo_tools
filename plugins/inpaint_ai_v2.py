@@ -15,6 +15,7 @@ METADATA = {
     "author": "Radek",
     "icon": "🎨",
     "disable_scaling": True,
+    "dropzone": False,
     "options": {
         "inpaint_model": {
             "type": "select",

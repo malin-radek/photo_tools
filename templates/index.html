@@ -155,7 +155,7 @@
     <button id="btn-inpaint-editor" style="background: var(--orange); color: #000; padding: 10px 16px; font-weight: 700; white-space: nowrap; flex-shrink: 0;">OTWÓRZ EDITOR</button>
   </div>
 
-  <!-- Drop zone -->
+  <!-- Drop zone (hidden for plugins with dropzone: false) -->
   <div id="drop-zone">
     <span class="dz-icon">📂</span>
     <span class="dz-label">PRZECIĄGNIJ ZDJĘCIA TUTAJ<br>lub kliknij aby wybrać</span><br>
@@ -210,7 +210,8 @@
         popAction=document.getElementById('pop-action'),
         popupClose=document.getElementById('popup-close'),
         targetSizeEl=document.getElementById('target-size'),
-        scalingSectionEl=document.getElementById('scaling-section');
+        scalingSectionEl=document.getElementById('scaling-section'),
+        btnInpaintEditor=document.getElementById('btn-inpaint-editor');
 
   const ALLOWED=new Set(['image/jpeg','image/png','image/bmp','image/gif','image/tiff','image/webp']);
   const THANKS_INTERVAL=5;
@@ -270,6 +271,12 @@
     // Pokaż/ukryj scaling section na podstawie disable_scaling
     const disableScaling=meta.disable_scaling===true;
     scalingSectionEl.style.display=disableScaling?'none':'flex';
+    // Pokaż/ukryj dropzone na podstawie dropzone flag
+    const hideDropzone=meta.dropzone===false;
+    dropZone.style.display=hideDropzone?'none':'block';
+    fileList.style.display=hideDropzone?'none':'block';
+    document.querySelector('.progress-bar-bg').style.display=hideDropzone?'none':'block';
+    document.querySelector('.queue-label').style.display=hideDropzone?'none':'block';
   }
 
   function renderPluginOptions(meta){
@@ -613,36 +620,61 @@
     setStatus('Gotowy — przeciągnij zdjęcia aby rozpocząć');
   });
 
-  // Inpaint Editor
-  document.getElementById('btn-inpaint-editor').addEventListener('click', ()=>{
-    fileInput.click();
-    // After user selects image, handle it specially for inpaint
-    fileInput.onchange = async function() {
-      if (this.files.length === 0) return;
+  // Inpaint Editor button - standalone, nie zależy od activePlugin
+  if (btnInpaintEditor) {
+    let inpaintFileSelected = false;
+    
+    btnInpaintEditor.addEventListener('click', () => {
+      console.log('[inpaint] Opening file picker');
+      inpaintFileSelected = true;
+      fileInput.click();
+    });
+    
+    // Monitor fileInput changes
+    fileInput.addEventListener('change', async function() {
+      // Only process if this was triggered by inpaint button
+      if (!inpaintFileSelected) {
+        console.log('[inpaint] File selected from normal upload, ignoring');
+        return;
+      }
+      
+      inpaintFileSelected = false; // Reset flag
+      
+      if (this.files.length === 0) {
+        console.log('[inpaint] No files selected');
+        return;
+      }
+      
       const file = this.files[0];
+      console.log('[inpaint] File selected:', file.name, file.size);
       
       try {
         setStatus('⏳ Otwieranie edytora inpaintingu...');
         const formData = new FormData();
         formData.append('image', file);
         
+        console.log('[inpaint] Uploading to /api/inpaint/upload');
         const res = await fetch('/api/inpaint/upload', {
           method: 'POST',
           body: formData
         });
         
         const data = await res.json();
+        console.log('[inpaint] Response:', data);
+        
         if (data.session_id) {
+          console.log('[inpaint] Opening editor for session:', data.session_id);
           window.open(data.editor_url, 'InpaintEditor', 'width=1400,height=900');
           setStatus('✅ Editor otwarty w nowym oknie');
         } else {
           setStatus('❌ Błąd: ' + (data.error || 'Nie udało się otworzyć editora'), 'error');
         }
       } catch (err) {
+        console.error('[inpaint] Error:', err);
         setStatus('❌ Błąd: ' + err.message, 'error');
       }
-    };
-  });
+    });
+  }
 
   loadPlugins();
 })();
