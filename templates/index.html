@@ -146,7 +146,7 @@
   </div>
 
   <!-- Inpainting editor button (shown only for inpaint plugins) -->
-  <div id="inpaint-button-container" style="border: 2px solid var(--orange); border-radius: 6px; padding: 14px; background: rgba(255,170,0,.05); display: none; flex; align-items: center; gap: 14px;">
+  <div id="inpaint-button-container" style="border: 2px solid var(--orange); border-radius: 6px; padding: 14px; background: rgba(255,170,0,.05); display: none; align-items: center; gap: 14px;">
     <span style="font-size: 2rem;">🎨</span>
     <div style="flex: 1;">
       <div style="font-weight: 700; color: var(--white); margin-bottom: 4px;">Usuwanie obiektów AI</div>
@@ -626,16 +626,18 @@
 
   // Inpaint Editor button - standalone, nie zależy od activePlugin
   if (btnInpaintEditor) {
+    console.log('[init] Inpaint button found, attaching handler');
     let inpaintFileSelected = false;
     
     btnInpaintEditor.addEventListener('click', () => {
-      console.log('[inpaint] Opening file picker');
+      console.log('[inpaint] Button clicked, opening file picker');
       inpaintFileSelected = true;
       fileInput.click();
     });
     
     // Monitor fileInput changes
     fileInput.addEventListener('change', async function() {
+      console.log('[inpaint] File input changed, inpaintFileSelected=', inpaintFileSelected);
       // Only process if this was triggered by inpaint button
       if (!inpaintFileSelected) {
         console.log('[inpaint] File selected from normal upload, ignoring');
@@ -678,6 +680,8 @@
         setStatus('❌ Błąd: ' + err.message, 'error');
       }
     });
+  } else {
+    console.error('[init] Inpaint button NOT found!');
   }
 
   loadPlugins();
