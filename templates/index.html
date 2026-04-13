@@ -145,8 +145,8 @@
     </div>
   </div>
 
-  <!-- Inpainting editor button -->
-  <div style="border: 2px solid var(--orange); border-radius: 6px; padding: 14px; background: rgba(255,170,0,.05); display: flex; align-items: center; gap: 14px;">
+  <!-- Inpainting editor button (shown only for inpaint plugins) -->
+  <div id="inpaint-button-container" style="border: 2px solid var(--orange); border-radius: 6px; padding: 14px; background: rgba(255,170,0,.05); display: none; flex; align-items: center; gap: 14px;">
     <span style="font-size: 2rem;">🎨</span>
     <div style="flex: 1;">
       <div style="font-weight: 700; color: var(--white); margin-bottom: 4px;">Usuwanie obiektów AI</div>
@@ -211,7 +211,8 @@
         popupClose=document.getElementById('popup-close'),
         targetSizeEl=document.getElementById('target-size'),
         scalingSectionEl=document.getElementById('scaling-section'),
-        btnInpaintEditor=document.getElementById('btn-inpaint-editor');
+        btnInpaintEditor=document.getElementById('btn-inpaint-editor'),
+        inpaintButtonContainer=document.getElementById('inpaint-button-container');
 
   const ALLOWED=new Set(['image/jpeg','image/png','image/bmp','image/gif','image/tiff','image/webp']);
   const THANKS_INTERVAL=5;
@@ -277,6 +278,9 @@
     fileList.style.display=hideDropzone?'none':'block';
     document.querySelector('.progress-bar-bg').style.display=hideDropzone?'none':'block';
     document.querySelector('.queue-label').style.display=hideDropzone?'none':'block';
+    // Pokaż inpaint button TYLKO dla inpaint pluginów
+    const isInpaintPlugin=id==='inpaint_ai_v2'||id==='inpaint_ai';
+    inpaintButtonContainer.style.display=isInpaintPlugin?'flex':'none';
   }
 
   function renderPluginOptions(meta){
