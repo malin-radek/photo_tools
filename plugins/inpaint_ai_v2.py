@@ -592,46 +592,9 @@ class InpaintWindow:
         threading.Thread(target=worker, daemon=True).start()
 
     def _show_result(self, result_pil: Image.Image):
-        self.status.set("✅ Gotowe!")
-        win = tk.Toplevel(self.root)
-        win.title("Wynik inpaintingu")
-        win.configure(bg="#1a1a1a")
-
-        ow, oh = result_pil.size
-        s  = min(MAX_DISPLAY/max(ow,oh), 1.0)
-        dw, dh = int(ow*s), int(oh*s)
-        tk_img = ImageTk.PhotoImage(result_pil.resize((dw,dh), Image.Resampling.LANCZOS))
-        lbl = tk.Label(win, image=tk_img, bg="black")
-        lbl.image = tk_img
-        lbl.pack()
-
-        frm = tk.Frame(win, bg="#1a1a1a"); frm.pack(fill="x", pady=8)
-
-        tk.Button(frm, text="✅ Użyj wyniku i zamknij",
-                  command=lambda: (win.destroy(), self.root.destroy()),
-                  bg="#0078d4", fg="white", relief="flat",
-                  font=("Segoe UI",11,"bold"), padx=16, pady=6
-                  ).pack(side="left", padx=12)
-
-        def continue_edit():
-            self.orig_pil = result_pil
-            self._update_scale()
-            self.canvas.config(width=self.dw, height=self.dh)
-            ow2, oh2 = result_pil.size
-            self._red_mask   = Image.new("L", (ow2,oh2), 0)
-            self._green_mask = Image.new("L", (ow2,oh2), 0)
-            self._history.clear()
-            self._refresh()
-            win.destroy()
-            self.status.set("Wynik zastosowany. Kontynuuj edycję.")
-
-        tk.Button(frm, text="🔄 Kontynuuj edycję", command=continue_edit,
-                  bg="#333", fg="white", relief="flat", padx=10, pady=5
-                  ).pack(side="left", padx=4)
-
-        tk.Button(frm, text="↩ Wróć", command=win.destroy,
-                  bg="#444", fg="white", relief="flat", padx=10, pady=5
-                  ).pack(side="left")
+        """Wynik inpaintingu został obliczony - zamknij okno edycji"""
+        self.status.set("✅ Gotowe! Zamykam...")
+        self.root.after(800, self.root.destroy)  # Czekaj 800ms aby użytkownik widział status, potem zamknij
 
     # -----------------------------------------------------------------------
     def run(self):
