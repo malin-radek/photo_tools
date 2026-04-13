@@ -470,8 +470,17 @@ class InpaintWindow:
         def accept():
             mask_np  = mask_bool.astype(np.float32)
             sam_pil  = Image.fromarray((mask_np*255).astype(np.uint8))
-            red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
-            grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
+            
+            # Logika zależy od trybu: "red" (usuń) lub "green" (zachowaj)
+            if self.mode_var.get() == "red":
+                # Tryb Usuń: dodaj SAM mask do red_mask
+                red_arr  = np.clip(np.array(self._red_mask)  + np.array(sam_pil), 0, 255).astype(np.uint8)
+                grn_arr  = np.clip(np.array(self._green_mask)- np.array(sam_pil), 0, 255).astype(np.uint8)
+            else:
+                # Tryb Zachowaj: dodaj SAM mask do green_mask
+                red_arr  = np.clip(np.array(self._red_mask)  - np.array(sam_pil), 0, 255).astype(np.uint8)
+                grn_arr  = np.clip(np.array(self._green_mask)+ np.array(sam_pil), 0, 255).astype(np.uint8)
+            
             self._red_mask   = Image.fromarray(red_arr)
             self._green_mask = Image.fromarray(grn_arr)
             self.canvas.delete("sam_ov")
