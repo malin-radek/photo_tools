@@ -164,7 +164,7 @@
     <span class="dz-label">PRZECIĄGNIJ ZDJĘCIA TUTAJ<br>lub kliknij aby wybrać</span><br>
     <span class="dz-hint">przetwarzanie startuje automatycznie</span>
   </div>
-  <input type="file" id="hidden-input" multiple accept=".jpg,.jpeg,.png,.bmp,.gif,.tiff,.webp">
+  <input type="file" id="hidden-input" multiple accept=".mp4,.mov,.avi,.mkv,.webm,video/*,.jpg,.jpeg,.png,.bmp,.gif,.tiff,.webp">
 
   <div class="queue-label">Kolejka:</div>
   <div id="file-list"></div>
@@ -217,7 +217,24 @@
         btnInpaintEditor=document.getElementById('btn-inpaint-editor'),
         inpaintButtonContainer=document.getElementById('inpaint-button-container');
 
-  const ALLOWED=new Set(['image/jpeg','image/png','image/bmp','image/gif','image/tiff','image/webp']);
+  const IMAGE_ALLOWED=new Set(['image/jpeg','image/png','image/bmp','image/gif','image/tiff','image/webp']);
+  // Check if a file matches current input.accept pattern or is an allowed image
+  function fileIsAllowed(file){
+    const acceptStr = (fileInput && fileInput.accept) ? fileInput.accept : '';
+    if(!acceptStr) return true;
+    const parts = acceptStr.split(',').map(s=>s.trim()).filter(Boolean);
+    for(const p of parts){
+      if(p === 'video/*'){
+        if(file.type && file.type.startsWith('video/')) return true;
+      } else if(p.startsWith('.')){
+        if(file.name.toLowerCase().endsWith(p.toLowerCase())) return true;
+      } else if(p.includes('/')){
+        if(file.type === p) return true;
+      }
+    }
+    // fallback to image check by mime or extension
+    return IMAGE_ALLOWED.has(file.type) || /\.(jpe?g|png|bmp|gif|tiff?|webp)$/i.test(file.name);
+  }
   const THANKS_INTERVAL=5;
   const ACTIONS=[
     "zrobić Radkowi herbatkę ☕",
@@ -272,6 +289,27 @@
     document.querySelectorAll('.plugin-card').forEach(c=>c.classList.toggle('active',c.dataset.id===id));
     const meta=plugins[id];
     renderPluginOptions(meta);
+
+    // Update file input accept based on plugin metadata (supports video plugins)
+    const acceptStr = (meta && meta.accept) ? meta.accept : '.jpg,.jpeg,.png,.bmp,.gif,.tiff,.webp';
+    if(fileInput) fileInput.accept = acceptStr;
+    const hiddenInputElem = document.getElementById('hidden-input');
+    if(hiddenInputElem) hiddenInputElem.accept = acceptStr;
+
+    // Update drop zone label depending on accept type
+    try{
+      const dzLabel = dropZone.querySelector('.dz-label');
+      const dzHint = dropZone.querySelector('.dz-hint');
+      const wantsVideo = acceptStr.includes('video') || acceptStr.split(',').some(p=>p.trim().toLowerCase().endsWith('.mp4') || p.trim().toLowerCase().endsWith('.mov'));
+      if(wantsVideo){
+        dzLabel.innerHTML='PRZECIĄGNIJ WIDEO TUTAJ<br>lub kliknij aby wybrać';
+        if(dzHint) dzHint.textContent='przetwarzanie startuje automatycznie (wideo)';
+      } else {
+        dzLabel.innerHTML='PRZECIĄGNIJ ZDJĘCIA TUTAJ<br>lub kliknij aby wybrać';
+        if(dzHint) dzHint.textContent='przetwarzanie startuje automatycznie';
+      }
+    }catch(e){}
+
     // Pokaż/ukryj scaling section na podstawie disable_scaling
     const disableScaling=meta.disable_scaling===true;
     scalingSectionEl.style.display=disableScaling?'none':'flex';
@@ -378,8 +416,8 @@
   fileInput.addEventListener('change',()=>{addFiles([...fileInput.files]);fileInput.value=''});
 
   function addFiles(files){
-    const valid=files.filter(f=>ALLOWED.has(f.type)||/\.(jpe?g|png|bmp|gif|tiff?|webp)$/i.test(f.name));
-    if(!valid.length)return;
+    const valid = files.filter(f=>fileIsAllowed(f));
+    if(!valid.length) return;
     valid.forEach(f=>{
       const item={file:f,status:'pending',rowEl:null};
       item.rowEl=createRow(item);queue.push(item);fileList.appendChild(item.rowEl);
@@ -440,6 +478,7 @@
   }
 
   async function uploadFile(file, abortSignal=null){
+    console.log('[uploadFile] start', file.name, 'plugin=', activePlugin);
     const fd=new FormData();
     fd.append('image',file);
     fd.append('plugin',activePlugin||'remove_background');
@@ -451,30 +490,61 @@
     }
     const opts=getOptions();
     Object.entries(opts).forEach(([k,v])=>fd.append('opt_'+k,v));
-    
-    const fetchOpts={method:'POST',body:fd};
-    if(abortSignal) fetchOpts.signal=abortSignal;
-    
-    const resp=await fetch('/process',fetchOpts);
-    if(!resp.ok){
-      const j=await resp.json().catch(()=>({}));
-      throw new Error(j.error||`HTTP ${resp.status}`);
-    }
-    
-    // /process zwraca JSON z image_id
-    const jsonResp=await resp.json();
-    const imageId=jsonResp.image_id;
-    const downloadUrl=jsonResp.download_url;
-    const fileExt=jsonResp.file_extension||'png';
-    
-    // Pobierz rzeczywisty obraz z cache'a
-    const blobResp=await fetch(downloadUrl);
-    if(!blobResp.ok) throw new Error('Failed to fetch cached result');
-    
-    const blob=await blobResp.blob();
-    const b64=await blobToBase64(blob);
-    
-    return {blob, b64, name: file.name.replace(/\.[^.]+$/, '') + '_out.' + fileExt};
+
+    return new Promise((resolve,reject)=>{
+      const xhr = new XMLHttpRequest();
+      let uploadDone = false;
+      xhr.open('POST','/process', true);
+
+      xhr.upload.addEventListener('progress', (e)=>{
+        if(e.lengthComputable){
+          const p = Math.round(e.loaded / e.total * 100);
+          fillEl.style.width = p + '%';
+          textEl.textContent = `upload ${p}%`;
+          setStatus(`Wysyłanie: ${p}%`, 'orange');
+          console.log('[uploadFile] upload progress', p);
+        }
+      });
+
+      xhr.upload.addEventListener('loadend', ()=>{
+        uploadDone = true;
+        setStatus('Oczekiwanie na serwer: przetwarzanie...', 'orange');
+        console.log('[uploadFile] upload finished, waiting for server');
+      });
+      xhr.timeout = 0;
+      xhr.onreadystatechange = async () => {
+        if(xhr.readyState !== 4) return;
+        console.log('[uploadFile] xhr readyState=4 status=', xhr.status);
+        if(xhr.status >= 200 && xhr.status < 300){
+          let jsonResp;
+          try{ jsonResp = JSON.parse(xhr.responseText); }catch(e){ console.error('[uploadFile] json parse err', e); return reject(e); }
+          console.log('[uploadFile] process json', jsonResp);
+          const downloadUrl = jsonResp.download_url;
+          const fileExt = jsonResp.file_extension||'png';
+          try{
+            console.log('[uploadFile] fetching result', downloadUrl);
+            const blobResp = await fetch(downloadUrl);
+            console.log('[uploadFile] fetch result status', blobResp.status);
+            if(!blobResp.ok) throw new Error('Failed to fetch cached result');
+            const blob = await blobResp.blob();
+            console.log('[uploadFile] blob size', blob.size);
+            const b64 = await blobToBase64(blob);
+            resolve({blob, b64, name: file.name.replace(/\.[^.]+$/, '') + '_out.' + fileExt});
+          }catch(err){ console.error('[uploadFile] fetch error', err); reject(err); }
+        } else {
+          try{ const j = JSON.parse(xhr.responseText); reject(new Error(j.error||`HTTP ${xhr.status}`)); }catch(e){ reject(new Error(`HTTP ${xhr.status}`)); }
+        }
+      };
+
+      xhr.onerror = ()=>{ console.error('[uploadFile] xhr network error'); reject(new Error('Network error')); };
+      if(abortSignal){
+        abortSignal.addEventListener('abort', ()=>{ try{ xhr.abort(); }catch(e){}; reject(new Error('AbortError')); });
+      }
+      try{
+        console.log('[uploadFile] sending XHR');
+        xhr.send(fd);
+      }catch(e){ console.error('[uploadFile] send error', e); reject(e); }
+    });
   }
 
   function blobToBase64(blob){

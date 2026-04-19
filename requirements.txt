@@ -17,3 +17,6 @@ spandrel
 simple-lama-inpainting 
 git+https://github.com/ChaoningZhang/MobileSAM.git
 segment_anything
+moviepy
+imageio-ffmpeg>=0.4.8
+scipy>=1.10.0

@@ -121,20 +121,58 @@ def _download(url: str, path: str, label: str) -> None:
 # ---------------------------------------------------------------------------
 # MobileSAM
 # ---------------------------------------------------------------------------
+def _load_sam_checkpoint(sam_model, path: str):
+    """
+    Wczytuje checkpoint do modelu SAM w sposób odporny na różne wersje pakietu.
+    Omija _ensure_sam_checkpoint, które nie istnieje w starszych/nowszych wersjach.
+    """
+    state = torch.load(path, map_location=_DEVICE, weights_only=False)
+    # Checkpoint może być owinięty w słownik lub być bezpośrednim state_dict
+    if isinstance(state, dict) and "model" in state:
+        state = state["model"]
+    sam_model.load_state_dict(state, strict=False)
+    return sam_model
+
+
 def _get_sam_predictor():
     with _dl_lock:
         if "sam" not in _model_cache:
             _download(MOBILE_SAM_URL, MOBILE_SAM_PATH, "MobileSAM")
+
+            predictor = None
+            e1 = None
+
+            # Próba 1: mobile_sam (pip install git+...)
             try:
                 from mobile_sam import sam_model_registry, SamPredictor
-                sam_type = "vit_t"
-            except ImportError:
-                from segment_anything import sam_model_registry, SamPredictor
-                sam_type = "vit_b"
-            sam = sam_model_registry[sam_type](checkpoint=MOBILE_SAM_PATH)
-            sam.to(_DEVICE)
-            sam.eval()
-            _model_cache["sam"] = SamPredictor(sam)
+                print("[inpaint_ai] Używam mobile_sam (vit_t)")
+                sam = sam_model_registry["vit_t"](checkpoint=MOBILE_SAM_PATH)
+                sam.to(_DEVICE).eval()
+                predictor = SamPredictor(sam)
+            except Exception as _e1:
+                e1 = _e1
+                print(f"[inpaint_ai] mobile_sam nie zadziałał ({e1}), próba segment_anything…")
+
+            # Próba 2: segment_anything z ręcznym ładowaniem checkpointu
+            if predictor is None:
+                try:
+                    from segment_anything import sam_model_registry, SamPredictor
+                    # mobile_sam.pt ma architekturę vit_t; wczytujemy przez vit_b z strict=False
+                    # aby pominąć brakujące/nadmiarowe klucze
+                    print("[inpaint_ai] Używam segment_anything (vit_b, strict=False)")
+                    sam = sam_model_registry["vit_b"](checkpoint=None)
+                    _load_sam_checkpoint(sam, MOBILE_SAM_PATH)
+                    sam.to(_DEVICE).eval()
+                    predictor = SamPredictor(sam)
+                except Exception as e2:
+                    raise RuntimeError(
+                        f"Nie udało się załadować SAM.\n"
+                        f"  mobile_sam: {e1}\n"
+                        f"  segment_anything: {e2}\n"
+                        f"Zainstaluj: pip install git+https://github.com/ChaoningZhang/MobileSAM.git"
+                    )
+
+            _model_cache["sam"] = predictor
     return _model_cache["sam"]
 
 
@@ -162,34 +200,88 @@ def _sam_segment(image_np: np.ndarray, points_xy: list) -> np.ndarray:
 # ---------------------------------------------------------------------------
 # big-LaMa
 # ---------------------------------------------------------------------------
+def _load_simple_lama_cpu():
+    """
+    SimpleLama wewnętrznie wymaga CUDA. Obchodzimy to ładując model ręcznie
+    z pliku pakietu i przenosząc go na właściwe urządzenie (CPU lub GPU).
+    """
+    import simple_lama_inpainting
+    pkg_dir = os.path.dirname(simple_lama_inpainting.__file__)
+
+    # Lokalizacje checkpointu wewnątrz pakietu (różne wersje pakietu)
+    candidates = [
+        os.path.join(pkg_dir, "weights", "big-lama.pt"),
+        os.path.join(pkg_dir, "model_weights", "big-lama.pt"),
+        os.path.join(pkg_dir, "big-lama.pt"),
+    ]
+    # Sprawdź też standardową lokalizację cache huggingface/torch
+    hf_cache = os.path.join(os.path.expanduser("~"), ".cache", "simple-lama-inpainting", "big-lama.pt")
+    candidates.append(hf_cache)
+    candidates.append(LAMA_PATH)  # nasz własny download
+
+    model_path = None
+    for c in candidates:
+        if os.path.exists(c):
+            model_path = c
+            break
+
+    if model_path is None:
+        _download(LAMA_URL, LAMA_PATH, "big-LaMa")
+        model_path = LAMA_PATH
+
+    print(f"[inpaint_ai] Ładuję LaMa z: {model_path} → {_DEVICE}")
+    model = torch.jit.load(model_path, map_location=_DEVICE)
+    model.eval()
+    return ("raw_jit", model)
+
+
 def _get_lama():
     with _dl_lock:
         if "lama" not in _model_cache:
-            try:
-                # Preferowane: simple_lama_inpainting — auto-GPU, czyste API
-                from simple_lama_inpainting import SimpleLama
-                obj = SimpleLama()
-                _model_cache["lama"] = ("simple", obj)
-            except ImportError:
-                _download(LAMA_URL, LAMA_PATH, "big-LaMa")
-                model = torch.jit.load(LAMA_PATH, map_location=_DEVICE)
-                model.eval()
-                _model_cache["lama"] = ("raw", model)
+            if _CUDA:
+                # GPU — SimpleLama działa bez problemu
+                try:
+                    from simple_lama_inpainting import SimpleLama
+                    obj = SimpleLama()
+                    _model_cache["lama"] = ("simple", obj)
+                    print("[inpaint_ai] LaMa załadowany przez SimpleLama (GPU).")
+                except Exception as e:
+                    print(f"[inpaint_ai] SimpleLama nie zadziałał ({e}), próba raw JIT…")
+                    _model_cache["lama"] = _load_simple_lama_cpu()
+            else:
+                # CPU — SimpleLama rzuca błąd o braku CUDA, ładujemy model ręcznie
+                print("[inpaint_ai] Brak CUDA — ładuję LaMa ręcznie na CPU.")
+                _model_cache["lama"] = _load_simple_lama_cpu()
     return _model_cache["lama"]
 
 
 def _run_lama(image_pil: Image.Image, mask_pil: Image.Image) -> Image.Image:
     kind, model = _get_lama()
     if kind == "simple":
+        # SimpleLama (GPU path)
         return model(image_pil, mask_pil)
-    # raw jit
-    img_t  = torch.from_numpy(np.array(image_pil).astype(np.float32)/255.0).permute(2,0,1).unsqueeze(0).to(_DEVICE)
-    m_np   = (np.array(mask_pil) > 127).astype(np.float32)
+
+    # raw JIT (CPU lub fallback GPU)
+    img_np = np.array(image_pil.convert("RGB")).astype(np.float32) / 255.0
+    img_t  = torch.from_numpy(img_np).permute(2, 0, 1).unsqueeze(0).to(_DEVICE)
+    m_np   = (np.array(mask_pil.convert("L")) > 127).astype(np.float32)
     mask_t = torch.from_numpy(m_np).unsqueeze(0).unsqueeze(0).to(_DEVICE)
+
+    # Pad do wielokrotności 8 (wymagane przez LaMa)
+    _, _, h, w = img_t.shape
+    ph = (8 - h % 8) % 8
+    pw = (8 - w % 8) % 8
+    if ph or pw:
+        img_t  = F.pad(img_t,  (0, pw, 0, ph), mode="reflect")
+        mask_t = F.pad(mask_t, (0, pw, 0, ph), mode="reflect")
+
     with torch.no_grad():
-        out_t = model(torch.cat([img_t*(1-mask_t), mask_t], dim=1))
-    out = out_t.squeeze().clamp(0,1).cpu().numpy().transpose(1,2,0)
-    return Image.fromarray((out*255).astype(np.uint8))
+        out_t = model(torch.cat([img_t * (1 - mask_t), mask_t], dim=1))
+
+    # Odetnij padding
+    out_t = out_t[:, :, :h, :w]
+    out = out_t.squeeze().clamp(0, 1).cpu().numpy().transpose(1, 2, 0)
+    return Image.fromarray((out * 255).astype(np.uint8))
 
 
 # ---------------------------------------------------------------------------
